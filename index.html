@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado de Garantia - Cases Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page">
+        <header>
+            <div class="logo-area">
+                <input type="file" id="logo-upload" accept="image/*" style="display:none">
+                <div id="logo-container" onclick="document.getElementById('logo-upload').click()">
+                    <span id="placeholder-text" style="font-size: 10px; text-align: center;">ADD LOGO PNG</span>
+                    <img id="logo-preview" src="" alt="Logo">
+                </div>
+                <div class="store-title">CASES<span>STORE</span></div>
+            </div>
+            <div class="info-topo">
+                Av. Eduardo Ribeiro, 651 - Centro, Manacapuru/AM<br>
+                <strong>WhatsApp: (92) 98431-8705</strong>
+            </div>
+        </header>
+
+        <h1>Certificado de Garantia</h1>
+
+        <div class="grid-dados">
+            <div class="campo-box">
+                <label>Modelo do Dispositivo</label>
+                <input type="text" id="modelo" class="save-data" placeholder="Ex: iPhone 13">
+            </div>
+            <div class="campo-box">
+                <label>IMEI / Serial</label>
+                <input type="text" id="imei" class="save-data" placeholder="Digite o IMEI">
+            </div>
+            <div class="campo-box">
+                <label>WhatsApp Cliente</label>
+                <input type="text" id="whatsapp" class="save-data" placeholder="(92) 00000-0000">
+            </div>
+            <div class="campo-box">
+                <label>Tempo de Garantia</label>
+                <select id="tempo-garantia" class="save-data">
+                    <option value="3">3 MESES</option>
+                    <option value="6" selected>6 MESES</option>
+                    <option value="12">1 ANO</option>
+                </select>
+            </div>
+            <div class="campo-box">
+                <label>Data de Compra (Saída)</label>
+                <input type="text" id="data-saida" readonly>
+            </div>
+            <div class="campo-box">
+                <label>Vencimento da Garantia</label>
+                <input type="text" id="data-vencimento" readonly style="color: #e74c3c;">
+            </div>
+        </div>
+
+        <div class="cobertura-dinamica">
+            <h3>Cobertura e Condições Gerais</h3>
+            <div id="termos-texto" class="texto-garantia-editavel save-content" contenteditable="true">Esta garantia cobre exclusivamente defeitos de fabricação de componentes internos. 
+
+A garantia NÃO será aplicada em casos de:
+1. Contato com líquidos ou umidade (Oxidação).
+2. Danos físicos como tela quebrada, trincada ou riscos profundos.
+3. Selo de garantia interno rompido ou violado.
+4. Aparelho com sinais de queda ou esmagamento.
+5. Tentativa de reparo por terceiros ou assistência não autorizada.
+6. Problemas de software causados pelo usuário.</div>
+        </div>
+
+        <div class="secao-fotos">
+            <h3>Registro Fotográfico do Dispositivo</h3>
+            <div class="foto-grid">
+                <div class="foto-slot" onclick="document.getElementById('foto-1').click()">
+                    <input type="file" id="foto-1" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-1')">
+                    <img id="preview-1" src="" style="display:none">
+                    <span id="label-1">FOTO 1</span>
+                </div>
+                <div class="foto-slot" onclick="document.getElementById('foto-2').click()">
+                    <input type="file" id="foto-2" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-2')">
+                    <img id="preview-2" src="" style="display:none">
+                    <span id="label-2">FOTO 2</span>
+                </div>
+                <div class="foto-slot" onclick="document.getElementById('foto-3').click()">
+                    <input type="file" id="foto-3" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-3')">
+                    <img id="preview-3" src="" style="display:none">
+                    <span id="label-3">FOTO 3</span>
+                </div>
+                <div class="foto-slot" onclick="document.getElementById('foto-4').click()">
+                    <input type="file" id="foto-4" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-4')">
+                    <img id="preview-4" src="" style="display:none">
+                    <span id="label-4">FOTO 4</span>
+                </div>
+                <div class="foto-slot" onclick="document.getElementById('foto-5').click()">
+                    <input type="file" id="foto-5" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-5')">
+                    <img id="preview-5" src="" style="display:none">
+                    <span id="label-5">FOTO 5</span>
+                </div>
+                <div class="foto-slot" onclick="document.getElementById('foto-6').click()">
+                    <input type="file" id="foto-6" accept="image/*" capture="environment" class="foto-input" onchange="processarFoto(this, 'preview-6')">
+                    <img id="preview-6" src="" style="display:none">
+                    <span id="label-6">FOTO 6</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bloco-final">
+            <div class="checklist-tech">
+                <div class="check-item"><input type="checkbox" checked> BATERIA</div>
+                <div class="check-item"><input type="checkbox" checked> TELA/TOUCH</div>
+                <div class="check-item"><input type="checkbox" checked> CARGA</div>
+                <div class="check-item"><input type="checkbox" checked> CÂMERAS</div>
+                <div class="check-item"><input type="checkbox" checked> AUDIO/SOM</div>
+                <div class="check-item"><input type="checkbox" checked> FACE ID/BIOMETRIA</div>
+                <div class="check-item"><input type="checkbox" checked> SINAL/WI-FI</div>
+                <div class="check-item"><input type="checkbox" checked> BOTÕES</div>
+                <div class="check-item"><input type="checkbox" checked> SENSORES</div>
+            </div>
+
+            <div class="aceite-texto">
+                Eu, <input type="text" id="nome-cliente" class="input-inline save-data" placeholder="NOME COMPLETO DO CLIENTE" style="width: 350px;">, 
+                declaro que li os termos e recebi o aparelho testado.
+            </div>
+
+            <div class="assinaturas-container">
+                <div class="assinatura-box">
+                    <div class="linha"></div>
+                    <p>Assinatura do Cliente</p>
+                </div>
+                <div class="assinatura-box">
+                    <div class="linha"></div>
+                    <input type="text" class="save-data" id="vendedor" style="width: 150px; text-align: center; border: none; font-weight: bold;" value="Responsável Store">
+                    <p>Cases Store</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-print" style="margin-top: 30px; text-align: center; color: #888;">
+            <b>CTRL + P</b> para imprimir. Se o texto for longo, ele gerará novas páginas automaticamente.
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
